@@ -13,12 +13,12 @@ from __future__ import annotations
 
 import pytest
 
-from pettingzoo.classic import connect_four_v3, rps_v2, tictactoe_v3
+from pettingzoo.classic import connect_four_v4, rps_v2, tictactoe_v4
 
 
 @pytest.mark.parametrize(
     "env_fn",
-    [connect_four_v3.env, tictactoe_v3.env, rps_v2.env],
+    [connect_four_v4.env, tictactoe_v4.env, rps_v2.env],
     ids=["connect_four", "tictactoe", "rps"],
 )
 def test_agents_empty_only_after_dead_steps(env_fn):
@@ -75,7 +75,7 @@ def test_connect_four_user_mischeck_timing():
     Checking ``not env.agents`` immediately when last() reports done is wrong;
     checking after the full agent_iter loop is correct.
     """
-    env = connect_four_v3.env()
+    env = connect_four_v4.env()
     env.reset(seed=42)
 
     mistaken_check_would_have_failed = False
