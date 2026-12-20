@@ -418,6 +418,13 @@ def play_test(env, observation_0, num_cycles):
             "an environment agent's info must be a dictionary"
         )
         prev_observe, reward, terminated, truncated, info = env.last()
+        # Check the observation before step(None) can retire the last agent.
+        final_step = (terminated or truncated) and env.num_agents == 1
+        if prev_observe is not None or not final_step:
+            assert env.observation_space(agent).contains(prev_observe), (
+                "Out of bounds observation: " + str(prev_observe)
+            )
+
         if terminated or truncated:
             action = None
         elif isinstance(prev_observe, dict) and "action_mask" in prev_observe:
@@ -480,10 +487,6 @@ def play_test(env, observation_0, num_cycles):
 
         if not env.agents:
             break
-
-        assert env.observation_space(agent).contains(prev_observe), (
-            "Out of bounds observation: " + str(prev_observe)
-        )
 
         _test_observation_space_compatibility(
             env.observation_space(agent), prev_observe, recursed_keys=[]
